@@ -1,12 +1,5 @@
 -module(prometheus_process_collector).
--if(?OTP_RELEASE >= 27).
--define(MODULEDOC(Str), -moduledoc(Str)).
--define(DOC(Str), -doc(Str)).
--else.
--define(MODULEDOC(Str), -compile([])).
--define(DOC(Str), -compile([])).
--endif.
-?MODULEDOC("Prometheus OS process collector API").
+-moduledoc "Prometheus OS process collector API".
 
 -on_load(init/0).
 -nifs([get_process_info/0]).
@@ -54,13 +47,13 @@
 %% Collector API
 %%====================================================================
 
-?DOC("Deregister collector. No cleanup logic needed.").
+-doc "Deregister collector. No cleanup logic needed.".
 -spec deregister_cleanup(Registry) -> ok when
     Registry :: prometheus_registry:registry().
 deregister_cleanup(_) ->
     ok.
 
-?DOC("Calls `Callback` for each `MetricFamily` of this collector").
+-doc "Calls `Callback` for each `MetricFamily` of this collector".
 -spec collect_mf(Registry, Callback) -> ok when
     Registry :: prometheus_registry:registry(),
     Callback :: prometheus_collector:collect_mf_callback().
@@ -69,7 +62,7 @@ collect_mf(_Registry, Callback) ->
     [mf(Callback, Metric, ProcessInfo) || Metric <- ?METRICS],
     ok.
 
-?DOC("Returns Metric list for each MetricFamily identified by `Name`.").
+-doc "Returns Metric list for each MetricFamily identified by `Name`.".
 -spec collect_metrics(Name, Data) -> Metrics when
     Name :: prometheus_metric:name(),
     Data :: prometheus_collector:data(),
@@ -98,7 +91,7 @@ metric(counter, Labels, Value) ->
 metric(gauge, Labels, Value) ->
     prometheus_model_helpers:gauge_metric(Labels, Value).
 
-?DOC("Get process info callback").
+-doc "Get process info callback".
 -spec get_process_info() -> proplists:proplist().
 get_process_info() ->
     erlang:nif_error("NIF library not loaded").
