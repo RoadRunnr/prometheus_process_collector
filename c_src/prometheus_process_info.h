@@ -61,11 +61,8 @@ namespace Prometheus
         void set_proc_stat();
     public:
         pid_t pid;
-        time_t now;
         int fds_total;
         uintmax_t fds_limit;
-        uintmax_t start_time_seconds;
-        long uptime_seconds;
         int threads_total;
         unsigned long vm_bytes;
         unsigned long rm_bytes;
@@ -88,7 +85,6 @@ namespace Prometheus
             fds_total = get_fds_total();
             set_fds_limit();
             set_rusage();
-            std::time(&now);
 
             set_proc_stat();
         }

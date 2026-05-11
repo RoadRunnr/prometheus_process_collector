@@ -36,6 +36,6 @@ struct prometheus_process_info
   long involuntary_context_switches_total;
 };
 
-#define PROCESS_INFO_COUNT 18
+#define PROCESS_INFO_COUNT 16
 
 int fill_prometheus_process_info(pid_t pid, struct prometheus_process_info *prometheus_process_info);
