@@ -34,14 +34,6 @@ jobs:
       - run: rebar3 eunit
       - run: rebar3 ct
       - run: rebar3 do cover, covertool generate
-      - name: install valgrind
-        if: ${{ matrix.otp == '28' }}
-        timeout-minutes: 10
-        run: |
-          sudo apt-get -qq update
-          sudo apt-get -qq install -y build-essential git-core perl valgrind
-      - run: make -C c_src memory-test
-        if: ${{ matrix.otp == '28' }}
       - name: Upload code coverage
         uses: codecov/codecov-action@v5
         with:

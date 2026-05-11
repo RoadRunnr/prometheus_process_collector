@@ -5,18 +5,9 @@
 #include <ctime>
 #include <unistd.h>
 
-#if defined(__FreeBSD__) || defined(__APPLE__)
 #include <sys/sysctl.h>
 #include <sys/user.h>
-#endif
-
-#ifdef __linux__
-#include <dirent.h>
-#include <errno.h>
-#include <string.h>
 #include <sys/resource.h>
-#include <time.h>
-#endif
 
 #ifdef __APPLE__
 #include <libproc.h>
